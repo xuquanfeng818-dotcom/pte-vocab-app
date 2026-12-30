@@ -6,6 +6,11 @@ workflows:
     environment:
       java: 17
     scripts:
+      - name: Unpack project zip if needed
+        script: |
+          if [ ! -f "$CM_BUILD_DIR/app/build.gradle" ] && [ -f "$CM_BUILD_DIR/PTE-8Zha-5000-Android-v1.6.zip" ]; then
+            unzip -q -o "$CM_BUILD_DIR/PTE-8Zha-5000-Android-v1.6.zip" -d "$CM_BUILD_DIR"
+          fi
       - name: Set up local.properties
         script: |
           echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
