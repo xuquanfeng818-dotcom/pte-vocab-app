@@ -1,18 +1,19 @@
 workflows:
-  android-apk:
+  android-workflow:
     name: Build PTE 8Zha APK
-    max_build_duration: 30
-    instance_type: linux_x2
+    max_build_duration: 60
+    instance_type: mac_mini_m2
     environment:
       java: 17
     scripts:
-      - name: Set Android SDK location
+      - name: Set up local.properties
         script: |
           echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
-      - name: Download Gradle 8.7 and Build Release APK
+      - name: Install Gradle 8.7 and Build Debug APK
         script: |
-          curl -sSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle-8.7.zip
-          unzip -q /tmp/gradle-8.7.zip -d /tmp
-          /tmp/gradle-8.7/bin/gradle assembleRelease --stacktrace
+          set -e
+          curl -sSL https://services.gradle.org/distributions/gradle-8.7-bin.zip -o /tmp/gradle-8.7-bin.zip
+          unzip -q -o /tmp/gradle-8.7-bin.zip -d /tmp
+          /tmp/gradle-8.7/bin/gradle assembleDebug --stacktrace
     artifacts:
-      - app/build/outputs/apk/release/*.apk
+      - app/build/outputs/apk/debug/*.apk
